@@ -1,59 +1,23 @@
-# DiskCleanerPro - Windows Disk Cleaner
+# DiskCleanerPro
 
-## Descripción
-Aplicación de Windows (WPF/C#) para limpiar y optimizar espacio en discos duros. 
-Funcionalidades incluyen:
-- Escaneo de archivos temporales, cachés y residuos
-- Detección de archivos grandes
-- Búsqueda de archivos duplicados
-- Eliminación de carpetas vacías
-- Limpieza de cachés de navegadores
-- Reportes detallados
+Limpiador de disco para Windows 10 y 11 (WPF, .NET 10).
 
-## Estado Actual
-**⚠️ PROYECTO EN DESARROLLO**
+**Descarga:** `DiskCleanerPro.exe` en [Releases](https://github.com/humanx123/disk-cleaner-pro/releases). No necesita instalación ni .NET.
 
-El proyecto está parcialmente desarrollado pero con problemas de compilación:
+## Qué hace
+- **Limpieza:** temporales, caché de navegadores, descargas de Windows Update, registros, informes de errores, miniaturas y Papelera. Es un borrado permanente y pide confirmación.
+- **Archivos grandes, duplicados y carpetas vacías:** busca en la carpeta que elijas. Los archivos van a la Papelera y de cada duplicado siempre queda una copia.
 
-### Problemas Técnicos
-1. **SDK .NET 10**: El proyecto fue creado para .NET 10.0 pero hay incompatibilidades con las dependencias NuGet
-2. **Paquetes NuGet**: Algunos paquetes necesitan versiones específicas que no están disponibles
-3. **Dependencias MahApps.Metro**: Referencias a temas y estilos que requieren instalación manual
+## Seguridad
+- Solo borra los archivos que mostró el análisis; los que están en uso se omiten.
+- No sigue enlaces a otras carpetas ni busca en Windows, Archivos de programa o AppData.
+- No toca controladores, cuarentena de Defender ni `Windows.old`.
+- Para limpiar carpetas de Windows, usa **Reiniciar como administrador**.
 
-### Alternativa Disponible
-Para una solución funcional inmediata, usa el script PowerShell:
-```powershell
-.\LIBERAR_DISCO_SEGURO.ps1
+## Compilar
+```
+dotnet run --project Tests
+dotnet publish DiskCleanerPro -c Release -o publicar
 ```
 
-Ubicado en: `C:\Users\fidel\Desktop\LIBERAR_DISCO_SEGURO.ps1`
-
-## Requisitos para Compilar
-- .NET 8.0 SDK (recomendado)
-- Windows 10 o 11
-- PowerShell 5.1+
-
-## Estructura del Proyecto
-```
-DiskCleanerPro/
-├── App.xaml              # Configuración de la aplicación
-├── DiskCleanerPro.csproj # Archivo del proyecto
-├── Assets/               # Recursos (iconos, imágenes)
-├── Converters/           # Convertidores personalizados
-├── Models/               # Modelos de datos
-├── Services/             # Servicios de negocio
-├── ViewModels/           # Lógica de vista
-└── Views/                # Vistas XAML
-```
-
-## Uso
-1. Ejecutar como administrador
-2. Seleccionar unidad disco a escanear
-3. Elegir categorías de archivos a limpiar
-4. Confirmar y ejecutar limpieza
-
-## Licencia
-MIT
-
-## Autor
-DiskCleanerPro Team
+Licencia MIT

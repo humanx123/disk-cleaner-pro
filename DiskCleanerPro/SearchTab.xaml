@@ -1,0 +1,37 @@
+<UserControl x:Class="DiskCleanerPro.SearchTab"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        <DockPanel Margin="0,12,0,0">
+            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                <Button DockPanel.Dock="Right" Content="Buscar" Click="Search" Margin="8,0,0,0" />
+                <Button DockPanel.Dock="Right" Content="Elegir…" Click="ChooseFolder" Margin="8,0,0,0" />
+                <StackPanel x:Name="SizePanel" DockPanel.Dock="Right" Orientation="Horizontal" Margin="12,0,0,0">
+                    <Label Content="Mínimo (MB)" VerticalAlignment="Center" />
+                    <TextBox x:Name="MinSize" Width="70" AutomationProperties.Name="Tamaño mínimo en MB" />
+                </StackPanel>
+                <TextBox x:Name="Folder" AutomationProperties.Name="Carpeta donde buscar" />
+            </DockPanel>
+            <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                <Button x:Name="MarkButton" Click="MarkAll" Margin="0,0,8,0" />
+                <Button Content="Desmarcar" Click="UnmarkAll" Margin="0,0,8,0" />
+                <Button x:Name="RecycleButton" Click="RecycleItems" />
+            </StackPanel>
+            <ListView x:Name="Results" MouseDoubleClick="OpenLocation" ToolTip="Doble clic: abrir ubicación">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Header="✔" Width="50">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <CheckBox IsChecked="{Binding Selected}" MinWidth="0" AutomationProperties.Name="{Binding Path}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        <GridViewColumn Header="Grupo" Width="80" DisplayMemberBinding="{Binding Group}" />
+                        <GridViewColumn Header="Tamaño" Width="90" DisplayMemberBinding="{Binding SizeText}" />
+                        <GridViewColumn Header="Modificado" Width="100" DisplayMemberBinding="{Binding Modified, StringFormat=yyyy-MM-dd}" />
+                        <GridViewColumn Header="Ruta" Width="600" DisplayMemberBinding="{Binding Path}" />
+                    </GridView>
+                </ListView.View>
+            </ListView>
+        </DockPanel>
+</UserControl>

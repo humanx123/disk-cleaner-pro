@@ -1,6 +1,0 @@
-C:\Users\fidel\DiskCleanerPro\DiskCleanerPro\obj\Release\net8.0-windows\win-x64\DiskCleanerPro.csproj.AssemblyReference.cache
-C:\Users\fidel\DiskCleanerPro\DiskCleanerPro\obj\Release\net8.0-windows\win-x64\Views\MainWindow.g.cs
-C:\Users\fidel\DiskCleanerPro\DiskCleanerPro\obj\Release\net8.0-windows\win-x64\GeneratedInternalTypeHelper.g.cs
-C:\Users\fidel\DiskCleanerPro\DiskCleanerPro\obj\Release\net8.0-windows\win-x64\DiskCleanerPro_MarkupCompile.cache
-C:\Users\fidel\DiskCleanerPro\DiskCleanerPro\obj\Release\net8.0-windows\win-x64\DiskCleanerPro_MarkupCompile.lref
-C:\Users\fidel\DiskCleanerPro\DiskCleanerPro\obj\Release\net8.0-windows\win-x64\App.g.cs
